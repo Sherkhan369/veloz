@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Veloz Social App</title>
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="light">
+    <header>
+      <div class="logo">Veloz</div>
+      <div class="search-box">
+        <i class="fas fa-search" style="color: var(--gray)"></i>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search posts..."
+          onkeyup="liveSearch()"
+        />
+      </div>
+      <div class="header-right">
+        <div class="icon-btn" onclick="toggleTheme()">
+          <i class="fas fa-moon"></i>
+        </div>
+        <img
+          src=""
+          alt="You"
+          class="profile-pic"
+          id="currentUserPic"
+          onclick="openProfilePanel()"
+        />
+      </div>
+    </header>
+
+    <main>
+      <div class="layout">
+        <!-- Left Sidebar -->
+        <div class="sidebar">
+          <div class="sidebar-item" onclick="openProfilePanel()">
+            <img src="" id="sidebarUserPic" />
+            <div id="sidebarUserName">Your Name</div>
+          </div>
+          <div class="sidebar-item">
+            <i class="fas fa-users" style="color: #1877f2; font-size: 24px"></i>
+            Friends
+          </div>
+          <div class="sidebar-item">
+            <i class="fas fa-video" style="color: #f02849; font-size: 24px"></i>
+            Watch
+          </div>
+          <div class="sidebar-item">
+            <i class="fas fa-flag" style="color: #1877f2; font-size: 24px"></i>
+            Pages
+          </div>
+          <div class="sidebar-item">
+            <i
+              class="fas fa-gamepad"
+              style="color: #8f4ff0; font-size: 24px"
+            ></i>
+            Gaming
+          </div>
+          <div id="logoutBtn">
+            <button onclick="logoutHandler()">Logout</button>
+          </div>
+        </div>
+
+        <!-- Center Feed -->
+        <div>
+          <div class="card create-post">
+            <div class="post-input-area">
+              <img src="" id="userPic" class="profile-pic" />
+              <input
+                type="text"
+                id="newPostText"
+                placeholder="What's on your mind?"
+              />
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-around;
+                margin-top: 10px;
+              "
+            >
+              <label
+                style="
+                  cursor: pointer;
+                  padding: 12px;
+                  flex: 1;
+                  text-align: center;
+                  color: #45bd62;
+                "
+              >
+                Photo
+                <input
+                  type="file"
+                  id="postImage"
+                  accept="image/*"
+                  style="display: none"
+                  onchange="handleImageUpload(this)"
+                />
+              </label>
+              <button
+                onclick="createPost()"
+                style="
+                  background: var(--blue);
+                  color: white;
+                  border: none;
+                  padding: 12px 20px;
+                  border-radius: 10px;
+                  cursor: pointer;
+                "
+              >
+                Post
+              </button>
+            </div>
+          </div>
+
+          <div id="searchResults"></div>
+          <div id="feed"></div>
+        </div>
+
+        <!-- Right Area (empty for now) -->
+        <div></div>
+      </div>
+    </main>
+
+    <!-- Profile Panel (Right Slide-in) -->
+    <div id="profilePanel">
+      <div class="close-panel" onclick="closeProfilePanel()">×</div>
+      <div class="profile-header">
+        <img src="" id="panelUserPic" />
+        <h2 id="panelUserName">Your Name</h2>
+        <p>MERN Stack Developer</p>
+      </div>
+      <button
+        onclick="document.getElementById('profileModal').style.display='flex'"
+        style="
+          width: 100%;
+          padding: 12px;
+          background: var(--blue);
+          color: white;
+          border: none;
+          border-radius: 10px;
+          cursor: pointer;
+          margin-bottom: 20px;
+        "
+      >
+        Edit Profile
+      </button>
+
+      <h3>Your Posts (<span id="postCount">0</span>)</h3>
+      <div class="your-posts" id="yourPostsList">
+        <!-- Your posts appear here with delete button -->
+      </div>
+    </div>
+
+    <!-- Profile Setup Modal -->
+    <div
+      id="profileModal"
+      style="
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+      "
+    >
+      <div
+        style="
+          background: var(--card);
+          padding: 30px;
+          border-radius: 15px;
+          width: 90%;
+          max-width: 400px;
+          text-align: center;
+        "
+      >
+        <h2>Welcome to Veloz!</h2>
+        <p>Set your name and photo</p>
+        <input
+          type="text"
+          id="userNameInput"
+          placeholder="Your Name"
+          style="
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+          "
+        />
+        <input
+          type="file"
+          id="userPhotoInput"
+          accept="image/*"
+          style="margin: 15px 0"
+        />
+        <button
+          onclick="saveProfile()"
+          style="
+            background: var(--blue);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+          "
+        >
+          Save Changes
+        </button>
+      </div>
+    </div>
+    <!-- Meta AI Style Chatbot -->
+<!-- <div id="metaChatbot">
+  <div id="chatbotToggle" onclick="toggleChatbot()">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/66/Meta_AI_logo.png" alt="Meta AI" style="width:36px;">
+  </div>
+
+  <div id="chatbotWindow" class="chatbot-hidden">
+    <div class="chatbot-header">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/66/Meta_AI_logo.png" width="32" alt="AI">
+      <strong>Meta AI (Grok)</strong>
+      <span onclick="toggleChatbot()" style="cursor:pointer; float:right; font-size:20px;">×</span>
+    </div>
+    <div id="chatMessages" class="chatbot-messages"></div>
+    <div class="chatbot-input">
+      <input type="text" id="chatInput" placeholder="Ask Meta AI anything..." onkeypress="if(event.key==='Enter') sendMessage()">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+</div> -->
+    <script src="app.js"></script>
+  </body>
+</html>
